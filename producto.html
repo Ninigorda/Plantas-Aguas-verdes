@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Producto - Vivero</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                🌿 Plantas Aguas Verdes Saavedra
+            </a>
+            <button class="menu-toggle" id="menuToggle">☰</button>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="catalogo.html">Catálogo</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                    <li id="userNav">
+                        <a href="#" onclick="showLoginModal()">Iniciar Sesión</a>
+                    </li>
+                    <li>
+                        <button class="btn btn-small" id="cartBtn">
+                            🛒 Carrito <span id="cartCount" class="badge" style="display: none;">0</span>
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <div class="container">
+        <a href="catalogo.html" style="display: inline-block; margin-bottom: 2rem;">
+            ← Volver al catálogo
+        </a>
+        
+        <div id="productDetails">
+            <!-- Detalles del producto se cargan dinámicamente -->
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>🌿 Plantas Aguas Verdes Saavedra</h3>
+                <p>Tu lugar de confianza para encontrar las mejores plantas y asesoramiento personalizado.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Enlaces</h3>
+                <p><a href="index.html">Inicio</a></p>
+                <p><a href="catalogo.html">Catálogo</a></p>
+                <p><a href="contacto.html">Contacto</a></p>
+                <p><a href="mis_reservas.html">Mis Reservas</a></p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contacto</h3>
+                <p>📍 Crisólogo Larralde 430, CABA</p>
+                <p>📞 (011) 7060-3043</p>
+                <p>✉️ contacto@aguasverdes.com</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Horarios</h3>
+                <p>Lunes a Viernes: 9:00 - 18:00</p>
+                <p>Sábados: 9:00 - 13:00</p>
+                <p>Domingos: Cerrado</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/5491170603043?text=Hola!%20Tengo%20una%20consulta%20sobre%20Plantas%20Aguas%20Verdes%20Saavedra" 
+       class="whatsapp-float" target="_blank" title="Contactar por WhatsApp">
+        💬
+    </a>
+
+    <!-- Shopping Cart Sidebar -->
+    <div class="cart-container" id="cartContainer">
+        <div class="cart-header">
+            <h2>🛒 Mi Carrito</h2>
+            <button class="cart-close" id="cartClose">✕</button>
+        </div>
+        
+        <div class="cart-items" id="cartItems">
+            <!-- Items del carrito se cargan dinámicamente -->
+        </div>
+        
+        <div class="cart-footer">
+            <div id="cartSenaInfo" class="cart-sena-info" style="display: none;">
+                <!-- Info de seña si corresponde -->
+            </div>
+            
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">$0</span>
+            </div>
+            
+            <button class="btn" id="checkoutBtn" style="width: 100%;">
+                Confirmar Reserva
+            </button>
+        </div>
+    </div>
+    <script src="responsive-enhancements.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

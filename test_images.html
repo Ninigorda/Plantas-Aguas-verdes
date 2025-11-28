@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagnóstico de Imágenes</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: #f5f5f5;
+        }
+        h1 { color: #2e7d32; }
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .image-test {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            margin: 1rem 0;
+            padding: 1rem;
+            background: #f9f9f9;
+            border-radius: 8px;
+        }
+        .image-preview {
+            width: 200px;
+            height: 200px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            overflow: hidden;
+        }
+        .image-preview img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: cover;
+        }
+        code {
+            background: #f0f0f0;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+        .error { color: #f44336; }
+        .success { color: #4caf50; }
+        .warning { color: #ff9800; }
+    </style>
+</head>
+<body>
+    <h1>🔍 Diagnóstico de Imágenes de Productos</h1>
+    
+    <div id="results">
+        <p>Cargando productos...</p>
+    </div>
+
+    <script>
+        async function diagnose() {
+            const resultsDiv = document.getElementById('results');
+            
+            try {
+                // Cargar productos desde la API
+                const response = await fetch('api/products.php?action=list');
+                const data = await response.json();
+                
+                if (!data.success) {
+                    resultsDiv.innerHTML = '<p class="error">❌ Error al cargar productos: ' + data.message + '</p>';
+                    return;
+                }
+                
+                const products = data.products;
+                
+                if (products.length === 0) {
+                    resultsDiv.innerHTML = '<p class="warning">⚠️ No hay productos en la base de datos</p>';
+                    return;
+                }
+                
+                // Mostrar resumen
+                let html = '<h2>📊 Resumen</h2>';
+                html += '<p>Total de productos: <strong>' + products.length + '</strong></p>';
+                
+                let withImage = 0;
+                let withEmoji = 0;
+                let withNull = 0;
+                
+                products.forEach(p => {
+                    if (!p.image || p.image === 'null' || p.image === '') {
+                        withNull++;
+                    } else if (p.image.includes('/') || p.image.includes('\\')) {
+                        withImage++;
+                    } else {
+                        withEmoji++;
+                    }
+                });
+                
+                html += '<p>Con imágenes (rutas): <strong class="' + (withImage > 0 ? 'success' : 'error') + '">' + withImage + '</strong></p>';
+                html += '<p>Con emojis: <strong>' + withEmoji + '</strong></p>';
+                html += '<p>Sin imagen (null): <strong>' + withNull + '</strong></p>';
+                
+                // Mostrar cada producto
+                html += '<h2>📋 Detalle de Productos</h2>';
+                
+                products.slice(0, 5).forEach(p => {
+                    html += '<div class="product-card">';
+                    html += '<h3>' + p.name + ' (ID: ' + p.id + ')</h3>';
+                    html += '<div class="image-test">';
+                    
+                    // Mostrar el valor del campo image
+                    html += '<div>';
+                    html += '<p><strong>Valor en BD:</strong></p>';
+                    html += '<code>' + (p.image || 'null') + '</code>';
+                    html += '</div>';
+                    
+                    // Intentar mostrar la imagen
+                    html += '<div>';
+                    html += '<p><strong>Preview:</strong></p>';
+                    html += '<div class="image-preview">';
+                    
+                    if (!p.image || p.image === 'null' || p.image === '') {
+                        html += '<div style="font-size: 4rem;">🌿</div>';
+                    } else if (p.image.includes('/') || p.image.includes('\\')) {
+                        html += '<img src="' + p.image + '" alt="' + p.name + '" onerror="this.parentElement.innerHTML=\'<div style=\\\'color: red; padding: 1rem; text-align: center;\\\'><strong>❌ Error</strong><br>Imagen no encontrada</div>\'">';
+                    } else {
+                        html += '<div style="font-size: 4rem;">' + p.image + '</div>';
+                    }
+                    
+                    html += '</div>';
+                    html += '</div>';
+                    
+                    html += '</div>';
+                    html += '</div>';
+                });
+                
+                if (products.length > 5) {
+                    html += '<p><em>Mostrando solo los primeros 5 de ' + products.length + ' productos</em></p>';
+                }
+                
+                // Instrucciones
+                html += '<div style="background: #e3f2fd; padding: 1.5rem; border-radius: 8px; margin-top: 2rem;">';
+                html += '<h3>🔧 Solución según el problema:</h3>';
+                
+                if (withImage > 0) {
+                    html += '<p><strong>✅ Tienes imágenes en la BD</strong></p>';
+                    html += '<p>Si las imágenes no cargan (❌ Error):</p>';
+                    html += '<ol>';
+                    html += '<li>Verificá que la ruta sea correcta (debería ser <code>uploads/products/nombre.jpg</code>)</li>';
+                    html += '<li>Verificá que el archivo exista en esa carpeta</li>';
+                    html += '<li>Verificá que <code>script.js</code> tenga la función <code>getImageHTML()</code></li>';
+                    html += '</ol>';
+                } else if (withNull > 0 || withEmoji > 0) {
+                    html += '<p class="warning"><strong>⚠️ No hay imágenes reales</strong></p>';
+                    html += '<p>Necesitás subir imágenes desde el panel admin:</p>';
+                    html += '<ol>';
+                    html += '<li>Andá al panel admin</li>';
+                    html += '<li>Editá cada producto</li>';
+                    html += '<li>Seleccioná y subí una imagen</li>';
+                    html += '<li>Guardá</li>';
+                    html += '</ol>';
+                }
+                
+                html += '</div>';
+                
+                resultsDiv.innerHTML = html;
+                
+            } catch (error) {
+                resultsDiv.innerHTML = '<p class="error">❌ Error: ' + error.message + '</p>';
+                console.error('Error completo:', error);
+            }
+        }
+        
+        diagnose();
+    </script>
+</body>
+</html>

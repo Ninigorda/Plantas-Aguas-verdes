@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto - Vivero</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <a href="index.html" class="logo">🌿 Plantas Aguas Verdes Saavedra</a>
+            <button class="menu-toggle" id="menuToggle">☰</button>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="catalogo.html">Catálogo</a></li>
+                    <li><a href="contacto.html" class="active">Contacto</a></li>
+                    <li id="userNav">
+                        <a href="#" onclick="showLoginModal(); return false;">Iniciar Sesión</a>
+                    </li>
+                    <li>
+                        <button class="btn btn-small" id="cartBtn">
+                            🛒 Carrito <span id="cartCount" class="badge" style="display: none;">0</span>
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1>📞 Contacto</h1>
+        <p style="color: var(--color-text-secondary); margin-bottom: 2rem;">
+            Estamos para ayudarte. Contactanos por cualquiera de estos medios.
+        </p>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 3rem;">
+            <div class="card">
+                <h3 style="display: flex; align-items: center; gap: 0.5rem;">
+                    <span style="font-size: 2rem;">📍</span>
+                    Dirección
+                </h3>
+                <p style="margin-top: 1rem;">Crisólogo Larralde 4300</p>
+                <p>CABA, Argentina</p>
+                <a href="https://maps.google.com/?q=Crisólogo+Larralde+4300+CABA" target="_blank" class="btn" style="margin-top: 1rem; display: inline-block;">
+                    Ver en Google Maps
+                </a>
+            </div>
+
+            <div class="card">
+                <h3 style="display: flex; align-items: center; gap: 0.5rem;">
+                    <span style="font-size: 2rem;">📞</span>
+                    Teléfono
+                </h3>
+                <p style="margin-top: 1rem; font-size: 1.25rem; font-weight: 600;">(011) 7060-3043</p>
+                <a href="https://wa.me/5491170603043?text=Hola!%20Tengo%20una%20consulta" target="_blank" class="btn btn-primary" style="margin-top: 1rem; display: inline-block; background: #25D366;">
+                    💬 WhatsApp
+                </a>
+            </div>
+
+            <div class="card">
+                <h3 style="display: flex; align-items: center; gap: 0.5rem;">
+                    <span style="font-size: 2rem;">✉️</span>
+                    Email
+                </h3>
+                <p style="margin-top: 1rem;">contacto@aguasverdes.com</p>
+                <a href="mailto:contacto@aguasverdes.com" class="btn" style="margin-top: 1rem; display: inline-block;">
+                    Enviar Email
+                </a>
+            </div>
+        </div>
+
+        <div class="card" style="margin-top: 3rem;">
+            <h3 style="display: flex; align-items: center; gap: 0.5rem;">
+                <span style="font-size: 2rem;">🕒</span>
+                Horarios de Atención
+            </h3>
+            <div style="margin-top: 1.5rem; display: grid; gap: 1rem;">
+                <div style="display: flex; justify-content: space-between; padding: 0.75rem; background: #f5f5f5; border-radius: 8px;">
+                    <strong>Lunes a Viernes</strong>
+                    <span>9:00 - 18:00</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; padding: 0.75rem; background: #f5f5f5; border-radius: 8px;">
+                    <strong>Sábados</strong>
+                    <span>9:00 - 13:00</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; padding: 0.75rem; background: #f5f5f5; border-radius: 8px;">
+                    <strong>Domingos</strong>
+                    <span style="color: #999;">Cerrado</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" style="margin-top: 3rem; background: linear-gradient(135deg, #2e7d32 0%, #558b2f 100%); color: white;">
+            <h3 style="color: white; text-shadow: 1px 1px 2px rgba(0,0,0,0.3);">💡 ¿Tenés dudas sobre tu pedido?</h3>
+            <p style="margin-top: 1rem; color: white; font-weight: 500; text-shadow: 1px 1px 2px rgba(0,0,0,0.2);">
+                Revisá tus reservas activas en la sección "Mis Reservas" o contactanos directamente por WhatsApp para cualquier consulta.
+            </p>
+            <div style="display: flex; gap: 1rem; margin-top: 1.5rem; flex-wrap: wrap;">
+                <a href="#" onclick="goToReservations(); return false;" class="btn" style="background: white; color: #2e7d32; flex: 1; min-width: 180px; text-shadow: none;">Ver Mis Reservas</a>
+                <a href="https://wa.me/5491170603043?text=Hola!%20Tengo%20una%20consulta" target="_blank" class="btn" style="background: #25D366; color: white; flex: 1; min-width: 180px; text-shadow: none;">
+                    Contactar por WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>🌿 Plantas Aguas Verdes Saavedra</h3>
+                <p>Tu lugar de confianza para encontrar las mejores plantas.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Enlaces</h3>
+                <p><a href="index.html">Inicio</a></p>
+                <p><a href="catalogo.html">Catálogo</a></p>
+                <p><a href="contacto.html">Contacto</a></p>
+                <p><a href="#" onclick="goToReservations(); return false;">Mis Reservas</a></p>
+            </div>
+            <div class="footer-section">
+                <h3>Contacto</h3>
+                <p>📍 Crisólogo Larralde 4300, CABA</p>
+                <p>📞 (011) 7060-3043</p>
+                <p>✉️ contacto@aguasverdes.com</p>
+            </div>
+            <div class="footer-section">
+                <h3>Horarios</h3>
+                <p>Lunes a Viernes: 9:00 - 18:00</p>
+                <p>Sábados: 9:00 - 13:00</p>
+                <p>Domingos: Cerrado</p>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/5491170603043?text=Hola!%20Tengo%20una%20consulta" 
+       class="whatsapp-float" target="_blank">💬</a>
+
+    <div class="cart-container" id="cartContainer">
+        <div class="cart-header">
+            <h2>🛒 Mi Carrito</h2>
+            <button class="cart-close" id="cartClose">✕</button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-footer">
+            <div id="cartSenaInfo" class="cart-sena-info" style="display: none;"></div>
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">$0</span>
+            </div>
+            <button class="btn" id="checkoutBtn" style="width: 100%;">Confirmar Reserva</button>
+        </div>
+    </div>
+
+    <div id="loginModal" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.7); z-index: 3000; align-items: center; justify-content: center;">
+        <div class="card" style="max-width: 400px; width: 90%;">
+            <h2>Iniciar Sesión</h2>
+            <div id="loginForm">
+                <form id="loginFormElement">
+                    <div class="filter-group">
+                        <label>Email:</label>
+                        <input type="email" id="loginEmail" placeholder="tu@email.com" required>
+                    </div>
+                    <div class="filter-group">
+                        <label>Contraseña:</label>
+                        <input type="password" id="loginPassword" placeholder="••••••" required>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%; margin-top: 1rem;">Ingresar</button>
+                </form>
+                <p class="text-center" style="margin-top: 1rem;">
+                    ¿No tenés cuenta? <a href="#" onclick="showRegisterForm(); return false;">Registrate</a>
+                </p>
+            </div>
+            <div id="registerForm" style="display: none;">
+                <form id="registerFormElement">
+                    <div class="filter-group">
+                        <label>Nombre:</label>
+                        <input type="text" id="registerName" placeholder="Tu nombre" required>
+                    </div>
+                    <div class="filter-group">
+                        <label>Email:</label>
+                        <input type="email" id="registerEmail" placeholder="tu@email.com" required>
+                    </div>
+                    <div class="filter-group">
+                        <label>Teléfono:</label>
+                        <input type="tel" id="registerPhone" placeholder="1170603043" required>
+                    </div>
+                    <div class="filter-group">
+                        <label>Contraseña:</label>
+                        <input type="password" id="registerPassword" placeholder="••••••" required>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%; margin-top: 1rem;">Registrarse</button>
+                </form>
+                <p class="text-center" style="margin-top: 1rem;">
+                    ¿Ya tenés cuenta? <a href="#" onclick="showLoginForm(); return false;">Iniciá sesión</a>
+                </p>
+            </div>
+            <button class="btn btn-secondary" onclick="closeLoginModal()" style="width: 100%; margin-top: 1rem;">Cerrar</button>
+        </div>
+    </div>
+    
+    <script src="responsive-enhancements.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Función para ir a Mis Reservas con validación de sesión
+        function goToReservations() {
+            const savedUser = localStorage.getItem('currentUser');
+            if (savedUser) {
+                // Usuario logueado, ir a reservas
+                window.location.href = 'mis_reservas.html';
+            } else {
+                // No logueado, mostrar modal de login
+                alert('Debés iniciar sesión para ver tus reservas');
+                showLoginModal();
+            }
+        }
+        
+        // Asegurar que los event listeners estén configurados después de cargar el DOM
+        document.addEventListener('DOMContentLoaded', function() {
+            // Event listener para el formulario de login
+            const loginFormElement = document.getElementById('loginFormElement');
+            if (loginFormElement) {
+                loginFormElement.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    handleLogin(e);
+                });
+            }
+            
+            // Event listener para el formulario de registro
+            const registerFormElement = document.getElementById('registerFormElement');
+            if (registerFormElement) {
+                registerFormElement.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    handleRegister(e);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
